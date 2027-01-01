@@ -1,0 +1,14 @@
+# One shared game server on Render, for web and Windows app players together
+services:
+  - type: web
+    name: roleplay-sim
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: TRUST_PROXY
+        value: "1"

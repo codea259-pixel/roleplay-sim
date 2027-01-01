@@ -25,9 +25,19 @@ npm start
 
 Then open http://localhost:8080 in Chrome.
 
+## One server for everyone
+
+Web players and Windows app players can share one game server.
+
+1. Open https://render.com/deploy?repo=https://github.com/codea259-pixel/roleplay-sim and sign in to Render. It reads `render.yaml` and uses the free plan.
+2. When it is running, copy its address, for example `https://roleplay-sim.onrender.com`. Opening that address in Chrome plays the game.
+3. Put the address on the first line of `server-address.txt` in this repository. The Windows app reads it at start and joins by itself. Until then, type the address under "Game server address" in the menu.
+
+A free server goes to sleep when nobody has used it for 15 minutes, and takes about a minute to wake up.
+
 ## Keys
 
-Driving: W and S go and brake, A and D steer, E and Q change gear, Space handbrake, C change view, X get out or in, V cruise control, Z Tesla autopilot, F horn, M map, P pause.
+Driving: W and S go and brake, A and D steer, E and Q change gear, Space handbrake, C change view, X get out or in (also while moving), V cruise control, Z Tesla autopilot, F horn, M map, P pause.
 
 ## Windows app
 
