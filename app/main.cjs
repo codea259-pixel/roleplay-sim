@@ -1,7 +1,7 @@
 // Desktop app: the game in its own window, with direct access to Logitech wheels for force feedback.
 const { app, BrowserWindow, protocol, session, ipcMain, shell, net } = require('electron'), path = require('node:path'), fs = require('node:fs'), os = require('node:os'), { pathToFileURL } = require('node:url'), { spawn } = require('node:child_process');
 const root = path.join(__dirname, '..', 'game'), ORIGIN = 'app://game', T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]); app.commandLine.appendSwitch('force_high_performance_gpu'); app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]); app.commandLine.appendSwitch('force_high_performance_gpu'); app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit();
 const census = async q => { const r = await net.fetch('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' + encodeURIComponent(String(q).slice(0, 160)), { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw new Error('census'); return ((await r.json()).result?.addressMatches || []).slice(0, 5).map(m => ({ name: String(m.matchedAddress), lat: +m.coordinates.y, lon: +m.coordinates.x })); };
 let win, hosting; const ours = f => !!f && f.url.startsWith(ORIGIN + '/');

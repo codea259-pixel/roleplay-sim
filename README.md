@@ -25,6 +25,10 @@ npm start
 
 Then open http://localhost:8080 in Chrome.
 
+## Keys
+
+Driving: W and S go and brake, A and D steer, E and Q change gear, Space handbrake, C change view, X get out or in, V cruise control, Z Tesla autopilot, F horn, M map, P pause.
+
 ## Windows app
 
 The app is Electron with this folder's `app/`, `game/`, `public/`, `server.mjs`, `package.json` and `node_modules/` in `resources/app`. `app/ffb.c` is the force feedback helper; its build command is at the top of the file, and `ffb.exe` goes in `app/`. `app/setup.nsi` makes the installer.
