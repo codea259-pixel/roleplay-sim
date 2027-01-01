@@ -5,6 +5,7 @@ Sky and Road Simulator: fly, drive and walk, on a built-in island or at a real a
 - 63 real car versions on 33 detailed models, a delivery truck, and 15 aircraft, found by search
 - Address search, turn-by-turn directions, house numbers, nearby airports
 - Steering wheels, pedals, H-shifters and yokes, with step-by-step setup for any brand
+- Jobs with pay: taxi, deliveries, police and airline pilot
 - Traffic, air traffic, autopilot, cruise control, characters, and playing together online
 
 ## Run it
@@ -37,7 +38,7 @@ A free server goes to sleep when nobody has used it for 15 minutes, and takes ab
 
 ## Keys
 
-Driving: W and S go and brake, A and D steer, E and Q change gear, Space handbrake, C change view, X get out or in (also while moving), V cruise control, Z Tesla autopilot, F horn, M map, P pause.
+Driving: W and S go and brake, A and D steer, E and Q change gear, Space handbrake, C change view, X get out or in (also while moving), V cruise control, Z Tesla autopilot, F horn, M map, J jobs, K all controls, P pause.
 
 ## Windows app
 
