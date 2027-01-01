@@ -295,7 +295,8 @@ void main(){
 
 /* ---------- photo textures ---------- */
 export const texUrl = n => window.__tex?.[n] || 'tex/' + n;
-export const loadImg = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = texUrl(n); });
+// one lost picture should not stop the game: try each one up to four times
+export const loadImg = (n, left = 3) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => left ? setTimeout(() => loadImg(n, left - 1).then(ok, no), 700 * (4 - left)) : no(new Error('Could not load ' + n)); i.src = texUrl(n); });
 const TL = {}, IM = {}; export const texReady = () => Promise.all(Object.values(TL).map(t => t.ready)); export const preload = l => Promise.all(l.map(async n => { IM[n] = await loadImg(n); })); export const tex = (n, rep = 1, rgb = true) => { const k = n + rep; if (TL[k]) return TL[k]; const t = TL[k] = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; if (rgb) t.colorSpace = THREE.SRGBColorSpace; t.ready = (IM[n] ? { then(f) { f(IM[n]); } } : loadImg(n)).then(i => { t.image = i; t.needsUpdate = true; }); return t; };
 export async function loadGround() { const i = await loadImg('ground.jpg'), n = 10, c = document.createElement('canvas'); c.width = 512; c.height = 512 * n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); const t = new THREE.DataArrayTexture(new Uint8Array(g.getImageData(0, 0, 512, 512 * n).data.buffer), 512, 512, n); t.format = THREE.RGBAFormat; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; U.gT.value = t; }
 
