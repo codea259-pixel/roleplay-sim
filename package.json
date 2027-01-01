@@ -1,0 +1,17 @@
+{
+  "name": "sky-road-simulator",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs node_modules/three/build/three.module.min.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "three": "0.170.0"
+  }
+}

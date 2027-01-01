@@ -1,0 +1,9 @@
+SKY AND ROAD SIMULATOR: GAME SERVER
+Lets many people play in the same world from a web browser.
+1. Install Node.js 20 or newer (nodejs.org).
+2. In this folder run:  npm install
+3. Then run:  npm start
+4. Open http://localhost:8080 in Chrome on the same computer.
+Friends on your home network open http://YOUR-PC-ADDRESS:8080, or type that address under "Game server address" in the Windows app.
+For friends over the internet, put this folder on a hosting service that runs Node.js and supports WebSockets. It uses the PORT variable if the host sets one. Use https there: browsers only let wheels and yokes work on https pages or on localhost.
+Car and people models have their own licences. The list is in the game menu under Model credits.
