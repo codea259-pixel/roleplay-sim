@@ -3,6 +3,7 @@ const { app, BrowserWindow, protocol, session, ipcMain, shell, net } = require('
 const root = path.join(__dirname, '..', 'game'), ORIGIN = 'app://game', T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]); app.commandLine.appendSwitch('force_high_performance_gpu'); app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (!app.requestSingleInstanceLock()) app.quit();
+const census = async q => { const r = await net.fetch('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' + encodeURIComponent(String(q).slice(0, 160)), { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw new Error('census'); return ((await r.json()).result?.addressMatches || []).slice(0, 5).map(m => ({ name: String(m.matchedAddress), lat: +m.coordinates.y, lon: +m.coordinates.x })); };
 let win, hosting; const ours = f => !!f && f.url.startsWith(ORIGIN + '/');
 app.whenReady().then(() => {
   protocol.handle('app', async q => { const u = new URL(q.url), f = path.normalize(path.join(root, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname))); if (u.host !== 'game' || !f.startsWith(root + path.sep) || !T[path.extname(f)]) return new Response('Not found', { status: 404 }); try { return new Response(await fs.promises.readFile(f), { headers: { 'content-type': T[path.extname(f)] } }); } catch { return new Response('Not found', { status: 404 }); } });
@@ -16,6 +17,7 @@ app.whenReady().then(() => {
   ipcMain.on('ffb-set', (e, f, d) => { if (!ours(e.senderFrame) || !fb) return; const n = v => Math.max(-10000, Math.min(10000, Math.round(+v) || 0)); fb.stdin.write(`${n(f)} ${Math.abs(n(d))}\n`); });
   win.on('closed', stop); win.webContents.on('did-navigate', stop);
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\/(sketchfab\.com|github\.com)\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  ipcMain.handle('census', (e, q) => ours(e.senderFrame) ? census(q).catch(() => []) : []);
   ipcMain.handle('host', async e => { if (!ours(e.senderFrame)) throw new Error('no'); hosting ||= import(pathToFileURL(path.join(__dirname, '..', 'server.mjs')).href).then(m => m.ready).catch(x => { hosting = null; throw x; }); const port = await hosting; return { port, addresses: Object.values(os.networkInterfaces()).flat().filter(i => i.family === 'IPv4' && !i.internal).map(i => i.address) }; });
 });
 app.on('second-instance', () => { win?.restore(); win?.focus(); }); app.on('window-all-closed', () => app.quit());
